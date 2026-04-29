@@ -1,0 +1,109 @@
+[gd_scene load_steps=22 format=3 uid="uid://du84v1n2fwnch"]
+
+[ext_resource type="Script" uid="uid://dwt7xlw76jpfg" path="res://scripts/npc.gd" id="1"]
+[ext_resource type="Script" uid="uid://bsalnwli23tmv" path="res://ai/ai_controller.gd" id="2"]
+[ext_resource type="Script" uid="uid://cnl45nuq2y4hd" path="res://ai/branches/branch_attack.gd" id="4"]
+[ext_resource type="Script" uid="uid://8dxjw3l5onov" path="res://ai/branches/branch_chase.gd" id="5"]
+[ext_resource type="Script" uid="uid://deo4uaget3b7o" path="res://ai/bt/bt_succeeder.gd" id="5_n0klm"]
+[ext_resource type="Script" uid="uid://dfwb1npsb1jfn" path="res://ai/bt/bt_sequence.gd" id="5_yf2ql"]
+[ext_resource type="Script" uid="uid://bb2t8ssijle37" path="res://ai/branches/branch_patrol.gd" id="6"]
+[ext_resource type="Script" uid="uid://7l7ylguas22n" path="res://ai/leaves/bt_set_target_from_group.gd" id="7"]
+[ext_resource type="Script" uid="uid://b5omlulr5pkr7" path="res://ai/leaves/bt_has_target.gd" id="8"]
+[ext_resource type="Script" uid="uid://b5di6poglvky5" path="res://ai/leaves/bt_update_vision.gd" id="9"]
+[ext_resource type="Script" uid="uid://yu6868bbmpd7" path="res://ai/bt/bt_selector.gd" id="9_ca6vw"]
+[ext_resource type="Script" uid="uid://b2dcu5cbhlqxn" path="res://ai/leaves/bt_target_in_range.gd" id="10"]
+[ext_resource type="Script" uid="uid://dsg87j25nwkyr" path="res://ai/leaves/bt_face_target.gd" id="11"]
+[ext_resource type="Script" uid="uid://doxjq2li3p054" path="res://ai/leaves/bt_move_to_target_nav2d.gd" id="12"]
+[ext_resource type="Script" uid="uid://dmnkjahkqq2fa" path="res://ai/leaves/bt_patrol_nav2d.gd" id="13"]
+[ext_resource type="Script" uid="uid://ck6bymcehmxnt" path="res://ai/bt/bt_cooldown.gd" id="14"]
+[ext_resource type="Script" uid="uid://bueig467r4qvj" path="res://ai/leaves/bt_shoot_burst.gd" id="14_u2tho"]
+[ext_resource type="Script" uid="uid://cfma7lvxryoqc" path="res://ai/leaves/bt_flee_from_target_nav2d.gd" id="15_ca6vw"]
+[ext_resource type="Script" uid="uid://cy6nobu0e7q6a" path="res://ai/branches/branch_flee.gd" id="15_t8u8m"]
+[ext_resource type="PackedScene" uid="uid://brsxbkscmw44l" path="res://scenes/bullet.tscn" id="16"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 12.0
+
+[node name="NPC" type="CharacterBody2D"]
+script = ExtResource("1")
+bullet_scene = ExtResource("16")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 6.0
+target_desired_distance = 12.0
+
+[node name="AIController" type="Node" parent="." node_paths=PackedStringArray("root")]
+script = ExtResource("2")
+root = NodePath("Root")
+
+[node name="Root" type="Node" parent="AIController"]
+script = ExtResource("5_yf2ql")
+
+[node name="Sense" type="Node" parent="AIController/Root"]
+script = ExtResource("5_n0klm")
+
+[node name="SetTarget" type="Node" parent="AIController/Root/Sense"]
+script = ExtResource("7")
+
+[node name="HasTarget" type="Node" parent="AIController/Root/Sense"]
+script = ExtResource("8")
+
+[node name="UpdateVision" type="Node" parent="AIController/Root/Sense"]
+script = ExtResource("9")
+require_los = true
+
+[node name="Decide" type="Node" parent="AIController/Root"]
+script = ExtResource("9_ca6vw")
+
+[node name="Flee" type="Node" parent="AIController/Root/Decide"]
+script = ExtResource("15_t8u8m")
+
+[node name="InRange" type="Node" parent="AIController/Root/Decide/Flee"]
+script = ExtResource("10")
+range = 120
+
+[node name="FleeMove" type="Node" parent="AIController/Root/Decide/Flee"]
+script = ExtResource("15_ca6vw")
+
+[node name="Attack" type="Node" parent="AIController/Root/Decide"]
+script = ExtResource("4")
+attack_range = 320.0
+
+[node name="InRange" type="Node" parent="AIController/Root/Decide/Attack"]
+script = ExtResource("10")
+range = 250
+
+[node name="Face" type="Node" parent="AIController/Root/Decide/Attack"]
+script = ExtResource("11")
+
+[node name="Cooldown" type="Node" parent="AIController/Root/Decide/Attack" node_paths=PackedStringArray("child")]
+script = ExtResource("14")
+child = NodePath("ShootBurst")
+seconds = 0.5
+
+[node name="ShootBurst" type="Node" parent="AIController/Root/Decide/Attack/Cooldown"]
+script = ExtResource("14_u2tho")
+projectile_scene = ExtResource("16")
+
+[node name="Chase" type="Node" parent="AIController/Root/Decide"]
+script = ExtResource("5")
+
+[node name="MoveTo" type="Node" parent="AIController/Root/Decide/Chase"]
+script = ExtResource("12")
+speed = 150.0
+
+[node name="Patrol" type="Node" parent="AIController/Root/Decide"]
+script = ExtResource("6")
+
+[node name="PatrolNav" type="Node" parent="AIController/Root/Decide/Patrol"]
+script = ExtResource("13")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -18.0
+offset_top = -12.0
+offset_right = 22.0
+offset_bottom = 11.0
+text = "NPC"

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://62x5vxf7quxo"]
+
+[ext_resource type="Script" uid="uid://bq6c3rshbry6p" path="res://scripts/tree.gd" id="1_avsvi"]
+
+[node name="Tree" type="Node2D"]
+script = ExtResource("1_avsvi")

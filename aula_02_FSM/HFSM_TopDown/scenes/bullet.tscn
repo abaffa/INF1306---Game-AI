@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://brsxbkscmw44l"]
+
+[ext_resource type="Script" uid="uid://bb45o373bbbbk" path="res://scripts/bullet.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 5.0
+
+[node name="Bullet" type="Area2D"]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="Visible" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+
+[node name="Notifier" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="Label" type="Label" parent="."]
+offset_left = -5.0
+offset_top = -12.0
+offset_right = 35.0
+offset_bottom = 11.0
+text = "B"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

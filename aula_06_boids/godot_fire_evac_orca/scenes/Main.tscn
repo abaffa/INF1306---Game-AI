@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cnb7nlbrw4c14"]
+
+[ext_resource type="Script" uid="uid://d4kk3lc50vs57" path="res://scripts/Main.gd" id="1_main"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 740.0
+offset_bottom = 120.0

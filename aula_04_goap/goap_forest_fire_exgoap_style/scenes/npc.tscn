@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://dm564i6aknpjq"]
+
+[ext_resource type="Script" uid="uid://bgfr24eda3jxb" path="res://scripts/npc_goap.gd" id="1_4wlns"]
+[ext_resource type="Script" uid="uid://daryb51hux6rb" path="res://scripts/world_blackboard.gd" id="2_tl2vt"]
+[ext_resource type="Script" uid="uid://gmam5l741l2m" path="res://scripts/npc_sensors.gd" id="3_hwkja"]
+[ext_resource type="Script" uid="uid://xq1geu3rrohe" path="res://scripts/goap_planner.gd" id="4_0tygy"]
+[ext_resource type="Script" uid="uid://7dmqb6gccwwx" path="res://scripts/npc_executor.gd" id="5_sptji"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4wlns"]
+
+[node name="NPC" type="CharacterBody2D"]
+script = ExtResource("1_4wlns")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4wlns")
+
+[node name="WorldBlackboard" type="Node" parent="."]
+script = ExtResource("2_tl2vt")
+
+[node name="Sensors" type="Node" parent="."]
+script = ExtResource("3_hwkja")
+
+[node name="Planner" type="Node" parent="."]
+script = ExtResource("4_0tygy")
+
+[node name="Executor" type="Node" parent="."]
+script = ExtResource("5_sptji")

@@ -1,0 +1,90 @@
+[gd_scene load_steps=8 format=3 uid="uid://mainscene"]
+
+[ext_resource type="Script" uid="uid://dhhtk5pgre277" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://bpvuoir8drj55" path="res://scripts/SwarmManager.gd" id="2_swarm"]
+[ext_resource type="Script" uid="uid://bwd7eo81lkavh" path="res://scripts/Drone.gd" id="3_drone"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+ambient_light_source = 3
+ambient_light_color = Color(0.45, 0.48, 0.55, 1)
+ambient_light_energy = 1.2
+fog_enabled = true
+fog_light_color = Color(0.55, 0.62, 0.72, 1)
+fog_light_energy = 0.5
+fog_density = 0.005
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0bbpv"]
+size = Vector2(220, 220)
+subdivide_width = 10
+subdivide_depth = 10
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0bbpv"]
+size = Vector3(220, 1, 220)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0bbpv"]
+radius = 0.7
+height = 1.4
+radial_segments = 16
+rings = 8
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_0bbpv")
+
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_0bbpv")
+
+[node name="GroundMaterialHolder" type="Node3D" parent="Ground"]
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 34)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0, 0)
+current = true
+far = 500.0
+
+[node name="SwarmManager" type="Node3D" parent="."]
+script = ExtResource("2_swarm")
+drone_script = ExtResource("3_drone")
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 520.0
+offset_bottom = 175.0
+
+[node name="InfoLabel" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 500.0
+offset_bottom = 160.0
+text = "Drone Swarm 3D
+WASD: mover câmera | Q/E: subir/descer
+Mouse: orbitar | Scroll: zoom
+Clique esquerdo: mover alvo do enxame
+R: resetar drones | V: debug | O: obstáculo aleatório | P: pausar
+Boids: separação + alinhamento + coesão + seek do alvo + avoid de obstáculos"
+
+[node name="TargetMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+mesh = SubResource("SphereMesh_0bbpv")
