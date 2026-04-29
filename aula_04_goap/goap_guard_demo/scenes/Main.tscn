@@ -1,0 +1,134 @@
+[gd_scene load_steps=5 format=3 uid="uid://mainscene001"]
+
+[ext_resource type="Script" uid="uid://bwkoq3fk7ngkn" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://dtdw1vo711c47" path="res://scripts/draw_point.gd" id="2_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://d0n2xn0npc" path="res://scenes/NPC.tscn" id="2_npc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 22
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.1, 0.13, 0.18, 1)
+
+[node name="Points" type="Node2D" parent="."]
+
+[node name="KitchenPoint" type="Marker2D" parent="Points"]
+position = Vector2(220, 180)
+script = ExtResource("2_0bbpv")
+_color = Color(0.95, 0.65, 0.2, 1)
+_text = "Cozinha"
+
+[node name="BedPoint" type="Marker2D" parent="Points"]
+position = Vector2(220, 520)
+script = ExtResource("2_0bbpv")
+_color = Color(0.45, 0.8, 1, 1)
+_text = "Cama"
+
+[node name="GuardPoint" type="Marker2D" parent="Points"]
+position = Vector2(980, 350)
+script = ExtResource("2_0bbpv")
+_color = Color(0.55, 1, 0.55, 1)
+_text = "Posto"
+
+[node name="Enemy" type="Node2D" parent="."]
+position = Vector2(928, 339)
+
+[node name="EnemyLabel" type="Label" parent="Enemy"]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 50.0
+offset_bottom = -10.0
+text = "Inimigo"
+
+[node name="EnemyBody" type="ColorRect" parent="Enemy"]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+color = Color(0.88, 0.2, 0.2, 1)
+
+[node name="NPC" parent="." instance=ExtResource("2_npc")]
+position = Vector2(980, 350)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 340.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/UI/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/UI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "GOAP"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="InfoLabel" type="Label" parent="CanvasLayer/UI/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="CanvasLayer/UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -258.0
+offset_right = 258.0
+offset_bottom = 31.0
+grow_horizontal = 2
+
+[node name="ToggleEnemy" type="Button" parent="CanvasLayer/UI/Buttons"]
+layout_mode = 2
+text = "Alternar Inimigo"
+
+[node name="ForceHunger" type="Button" parent="CanvasLayer/UI/Buttons"]
+layout_mode = 2
+text = "Forçar Fome"
+
+[node name="ForceTired" type="Button" parent="CanvasLayer/UI/Buttons"]
+layout_mode = 2
+text = "Forçar Cansaço"
+
+[node name="Reset" type="Button" parent="CanvasLayer/UI/Buttons"]
+layout_mode = 2
+text = "Resetar Estado"
+
+[node name="HungerTimer" type="Timer" parent="."]
+wait_time = 12.0
+
+[node name="TiredTimer" type="Timer" parent="."]
+wait_time = 18.0
+
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/ToggleEnemy" to="." method="_on_toggle_enemy_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/ForceHunger" to="." method="_on_force_hunger_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/ForceTired" to="." method="_on_force_tired_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/Reset" to="." method="_on_reset_pressed"]
+[connection signal="timeout" from="HungerTimer" to="." method="_on_hunger_timer_timeout"]
+[connection signal="timeout" from="TiredTimer" to="." method="_on_tired_timer_timeout"]

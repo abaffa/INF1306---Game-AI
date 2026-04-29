@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://wyx3gr5ph2yt"]
+
+[ext_resource type="Script" uid="uid://dqw6s051x6yic" path="res://scripts/player.gd" id="1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 12.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -22.0
+offset_top = -14.0
+offset_right = 27.0
+offset_bottom = 9.0
+text = "Player"

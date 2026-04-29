@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://birdscene"]
+
+[ext_resource type="Script" path="res://scripts/Bird.gd" id="1_bird"]
+
+[node name="Bird" type="Node2D"]
+script = ExtResource("1_bird")
+
+[node name="Body" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(14, 0, -10, -6, -4, 0, -10, 6)
+color = Color(0.1, 0.1, 0.12, 1)
+
+[node name="WingTop" type="Line2D" parent="."]
+width = 3.0
+default_color = Color(0.05, 0.05, 0.05, 1)
+points = PackedVector2Array(-2, -1, -16, -13)
+
+[node name="WingBottom" type="Line2D" parent="."]
+width = 3.0
+default_color = Color(0.05, 0.05, 0.05, 1)
+points = PackedVector2Array(-2, 1, -16, 13)
+
+[node name="Debug" type="Node2D" parent="."]
+visible = false

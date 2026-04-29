@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://dknnbde6vm1l1"]
+
+[ext_resource type="PackedScene" uid="uid://wyx3gr5ph2yt" path="res://scenes/player.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://du84v1n2fwnch" path="res://scenes/npc.tscn" id="2"]
+[ext_resource type="Script" uid="uid://300uyn8m21sm" path="res://ai/debug/ai_debug_label.gd" id="3"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1"]
+vertices = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)])
+
+[node name="Main" type="Node2D"]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_1")
+
+[node name="PatrolPoints" type="Node2D" parent="."]
+position = Vector2(902, 332)
+
+[node name="P0" type="Marker2D" parent="PatrolPoints"]
+position = Vector2(-120, -60)
+
+[node name="P1" type="Marker2D" parent="PatrolPoints"]
+position = Vector2(-120, 60)
+
+[node name="P2" type="Marker2D" parent="PatrolPoints"]
+position = Vector2(120, 60)
+
+[node name="P3" type="Marker2D" parent="PatrolPoints"]
+position = Vector2(120, -60)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(220, 330)
+
+[node name="NPC" parent="." instance=ExtResource("2")]
+position = Vector2(900, 330)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DebugLabel" type="Label" parent="UI"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 520.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 16
+text = "debug"
+script = ExtResource("3")
+controller_path = NodePath("../../NPC/AIController")
