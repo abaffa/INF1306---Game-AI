@@ -39,6 +39,18 @@ func get_tree_points() -> Array:
 		get_point("tree2"),
 		get_point("tree3")
 	]
+
+func get_wander_points() -> Array:
+
+	return [
+		to_local($WanderPoints/P1.global_position),
+		to_local($WanderPoints/P2.global_position),
+		to_local($WanderPoints/P3.global_position),		
+		to_local($WanderPoints/P4.global_position),
+		to_local($WanderPoints/P5.global_position)
+	]
+	
+
 	
 func get_tree_node(tree_name: String):
 	if trees_node.has_node(tree_name):
@@ -48,6 +60,7 @@ func get_tree_node(tree_name: String):
 func get_world_state() -> Dictionary:
 	var fire_stock :int = firepit.firewood_stock
 	return {
+		"firewood_stock": fire_stock,
 		"fire_lit": firepit.is_lit(),
 		"fire_low": fire_stock <= firepit.low_threshold,
 		"fire_empty": fire_stock <= 0,
@@ -131,9 +144,9 @@ func _update_hud() -> void:
 	lines.append("Goal: %s" % debug["goal"])
 	lines.append("Ação atual: %s" % debug["current_action"])
 	lines.append("Plano: %s" % debug["plan"])
-	lines.append("Medo: %s | Local: %s" % [debug["afraid"], debug["location"]])
+	lines.append("Medo: %s | Local: %s | Replan CD: %s" % [debug["afraid"], debug["location"], debug.get("cooldown", "0.00")])
 	lines.append("Urso: %s" % bear_txt)
-	lines.append("Instrução: o NPC tenta manter a fogueira acesa e foge para a cabana ao ver o urso.")
+
 
 	hud.text = "\n".join(lines)
 

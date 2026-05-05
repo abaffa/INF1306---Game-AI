@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://humanagent"]
-
-[ext_resource type="Script" path="res://scripts/HumanAgent.gd" id="1_agent"]
-
-[node name="HumanAgent" type="Node2D"]
-script = ExtResource("1_agent")

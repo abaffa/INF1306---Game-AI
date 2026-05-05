@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Humans Maze Crowd"
-run/main_scene="res://scenes/main.tscn"
+config/name="Humans Maze Crowd Stable"
+run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.5")
 
 [display]

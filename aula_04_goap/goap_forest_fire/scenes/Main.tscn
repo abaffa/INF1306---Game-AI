@@ -1,16 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://btuonlwo7a82t"]
+[gd_scene load_steps=8 format=3 uid="uid://btuonlwo7a82t"]
 
 [ext_resource type="Script" uid="uid://b866lh47kdcw6" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="Script" uid="uid://d2ceuaguscgwf" path="res://scripts/firepit.gd" id="2_firepit"]
-[ext_resource type="Script" uid="uid://ce57klkwtlqi2" path="res://scripts/cabin.gd" id="3_cabin"]
-[ext_resource type="Script" uid="uid://bq6c3rshbry6p" path="res://scripts/tree.gd" id="4_tree"]
-[ext_resource type="Script" uid="uid://cdpu04bkr5h6w" path="res://scripts/npc.gd" id="5_npc"]
-[ext_resource type="Script" uid="uid://2qybrcbrfomk" path="res://scripts/bear.gd" id="6_bear"]
+[ext_resource type="PackedScene" uid="uid://c4lto4efbj613" path="res://scenes/fire_pit.tscn" id="2_wp0k4"]
+[ext_resource type="PackedScene" uid="uid://cuyyct8srujgq" path="res://scenes/cabin.tscn" id="3_wp0k4"]
+[ext_resource type="PackedScene" uid="uid://62x5vxf7quxo" path="res://scenes/tree.tscn" id="4_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://dm564i6aknpjq" path="res://scenes/npc.tscn" id="5_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://m4idd7021jry" path="res://scenes/bear.tscn" id="6_jlsqs"]
 [ext_resource type="Script" uid="uid://4pbhk00d25mh" path="res://scripts/hud.gd" id="7_hud"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_nxtc6"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_jlsqs"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -20,51 +16,52 @@ offset_right = 1280.0
 offset_bottom = 720.0
 color = Color(0.12, 0.26, 0.14, 1)
 
-[node name="FirePit" type="Node2D" parent="."]
-position = Vector2(650, 360)
-script = ExtResource("2_firepit")
+[node name="FirePit" parent="." instance=ExtResource("2_wp0k4")]
+position = Vector2(662, 362)
 
-[node name="Cabin" type="Node2D" parent="."]
+[node name="Cabin" parent="." instance=ExtResource("3_wp0k4")]
 position = Vector2(790, 449)
-script = ExtResource("3_cabin")
+
+[node name="WanderPoints" type="Node2D" parent="."]
+
+[node name="P1" type="Marker2D" parent="WanderPoints"]
+position = Vector2(39, 413)
+
+[node name="P2" type="Marker2D" parent="WanderPoints"]
+position = Vector2(666, 51)
+
+[node name="P3" type="Marker2D" parent="WanderPoints"]
+position = Vector2(665, 651)
+
+[node name="P4" type="Marker2D" parent="WanderPoints"]
+position = Vector2(1126, 109)
+
+[node name="P5" type="Marker2D" parent="WanderPoints"]
+position = Vector2(1136, 581)
 
 [node name="Trees" type="Node2D" parent="."]
 
-[node name="Tree1" type="Node2D" parent="Trees"]
-position = Vector2(250, 180)
-script = ExtResource("4_tree")
-tree_name = "Tree1"
+[node name="Tree1" parent="Trees" instance=ExtResource("4_nxtc6")]
+position = Vector2(150, 101)
 
-[node name="Tree2" type="Node2D" parent="Trees"]
-position = Vector2(250, 560)
-script = ExtResource("4_tree")
-tree_name = "Tree2"
+[node name="Tree2" parent="Trees" instance=ExtResource("4_nxtc6")]
+position = Vector2(197, 622)
 
-[node name="Tree3" type="Node2D" parent="Trees"]
-position = Vector2(1100, 339)
-script = ExtResource("4_tree")
-tree_name = "Tree3"
+[node name="Tree3" parent="Trees" instance=ExtResource("4_nxtc6")]
+position = Vector2(1171, 100)
 
-[node name="NPC" type="CharacterBody2D" parent="."]
-position = Vector2(710, 360)
-script = ExtResource("5_npc")
+[node name="NPC" parent="." instance=ExtResource("5_nxtc6")]
+position = Vector2(713, 426)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC"]
-shape = SubResource("CircleShape2D_nxtc6")
-
-[node name="Bear" type="CharacterBody2D" parent="."]
+[node name="Bear" parent="." instance=ExtResource("6_jlsqs")]
 position = Vector2(194, 279)
-script = ExtResource("6_bear")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bear"]
-shape = SubResource("CircleShape2D_jlsqs")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="HUD" type="RichTextLabel" parent="CanvasLayer"]
 offset_left = 16.0
-offset_top = 16.0
+offset_top = 183.0
 offset_right = 530.0
-offset_bottom = 250.0
+offset_bottom = 417.0
 theme_override_font_sizes/normal_font_size = 18
 script = ExtResource("7_hud")
