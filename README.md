@@ -2,6 +2,8 @@
 # INF1306 - Tópicos em Computação III 
 # INF2691 - TOP. DE COMPUTACAO GRAFICA V
 
+[Experimentar Online Demos das aulas](http://augustobaffa.pro.br/_games/inf2691)
+
 * Aula 2 Finite State Machines
 * Aula 3 Árvores de Comportamento
 * Aula 4 Planejamento Orientado a Objetivos
